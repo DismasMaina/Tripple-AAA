@@ -1,7 +1,5 @@
-/* Shared demo data plus secure public-intake writes to Supabase. */
+/* Shared demo data plus secure public-intake writes through the Vercel API. */
 (function () {
-  const SUPABASE_URL = "https://viigieyhpeazutadspoc.supabase.co";
-  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_a73EJmSBWKITFH4HukIpew_E4usQW9y";
   const KEYS = {
     enquiries: "trippleAAAEnquiries",
     payments: "trippleAAAPayments",
@@ -74,21 +72,21 @@
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 12000);
     try {
-      const response = await fetch(`${SUPABASE_URL}/rest/v1/${table}`, {
+      const response = await fetch("/api/intake", {
         method: "POST",
         headers: {
-          apikey: SUPABASE_PUBLISHABLE_KEY,
-          "Content-Type": "application/json",
-          Prefer: "return=minimal"
+          "Content-Type": "application/json"
         },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ table, payload }),
         cache: "no-store",
         credentials: "omit",
         signal: controller.signal
       });
       if (!response.ok) {
         const error = await response.json().catch(() => ({}));
-        throw new Error(error.message || `Submission failed (${response.status})`);
+        const failure = new Error(`Submission failed (${response.status})`);
+        failure.code = error.code || `HTTP_${response.status}`;
+        throw failure;
       }
       return true;
     } finally {

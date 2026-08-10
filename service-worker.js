@@ -1,4 +1,4 @@
-const CACHE = "tripple-aaa-v4";
+const CACHE = "tripple-aaa-v5";
 const ASSETS = [
   "/",
   "/index.html",
@@ -38,7 +38,7 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   const url = new URL(request.url);
-  if (request.method !== "GET" || url.origin !== self.location.origin || url.pathname === "/admin.html") return;
+  if (request.method !== "GET" || url.origin !== self.location.origin || url.pathname === "/admin.html" || url.pathname.startsWith("/api/")) return;
 
   if (request.mode === "navigate") {
     event.respondWith(
@@ -53,18 +53,13 @@ self.addEventListener("fetch", (event) => {
   }
 
   event.respondWith(
-    caches.match(request).then((cached) => {
-      const network = fetch(request).then((response) => {
+    fetch(request)
+      .then((response) => {
         if (response.ok && response.type === "basic") {
           caches.open(CACHE).then((cache) => cache.put(request, response.clone()));
         }
         return response;
-      });
-      if (cached) {
-        event.waitUntil(network.catch(() => undefined));
-        return cached;
-      }
-      return network;
-    })
+      })
+      .catch(() => caches.match(request))
   );
 });

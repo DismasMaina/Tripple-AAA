@@ -5,7 +5,7 @@
   "description": "Tripple AAA vehicle leasing and fleet operations platform",
   "scripts": {
     "dev": "npx --yes serve .",
-    "check": "node --check script.js && node --check service-worker.js && node --check js/data.js && node --check js/portal.js && node --check js/admin.js && node --check js/chatbot.js"
+    "check": "node --check api/intake.js && node --check script.js && node --check service-worker.js && node --check js/data.js && node --check js/portal.js && node --check js/admin.js && node --check js/chatbot.js"
   },
   "devDependencies": {
     "supabase": "2.110.0"

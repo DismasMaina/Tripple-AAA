@@ -199,12 +199,14 @@ applyForm.addEventListener("submit", async (event) => {
     } else {
       await TAAAData.addEnquiry(submission);
     }
-  } catch {
+  } catch (error) {
+    console.error("Application submission failed", error);
     submit.disabled = false;
     submitLabel.textContent = "Try submission again";
     submit.querySelector("span").textContent = "↗";
     document.getElementById("success-title").textContent = "Submission failed.";
-    document.getElementById("success-detail").textContent = "We could not securely send your request. Check your connection and try again.";
+    const errorCode = error && error.name === "AbortError" ? "TIMEOUT" : (error && error.code) || "NETWORK";
+    document.getElementById("success-detail").textContent = `We could not securely send your request. Try again or contact us with code ${errorCode}.`;
     successMessage.classList.add("show", "error");
     return;
   }
