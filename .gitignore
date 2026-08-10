@@ -1,0 +1,9 @@
+node_modules/
+tmp/
+.env
+.env.local
+.vercel/
+.netlify/
+supabase/.branches/
+supabase/.temp/
+supabase/functions/.env

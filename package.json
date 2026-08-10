@@ -1,0 +1,15 @@
+{
+  "name": "tripple-aaa-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tripple AAA vehicle leasing and fleet operations platform",
+  "scripts": {
+    "dev": "npx --yes serve .",
+    "check": "node --check script.js && node --check js/data.js && node --check js/portal.js && node --check js/admin.js",
+    "supabase:start": "supabase start",
+    "supabase:status": "supabase status"
+  },
+  "devDependencies": {
+    "supabase": "2.110.0"
+  }
+}

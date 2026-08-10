@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Browse Tripple AAA vehicles available for ride-hailing lease in Kenya.">
+  <title>Available Vehicles | Tripple AAA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/portal.css"><link rel="manifest" href="manifest.webmanifest">
+  <script src="js/data.js" defer></script><script src="js/portal.js" defer></script>
+</head>
+<body>
+  <header class="portal-nav"><nav class="shell"><a class="portal-brand" href="index.html"><span class="portal-mark"><i></i><i></i><i></i></span>Tripple <b>AAA</b></a><button class="mobile-menu" aria-label="Toggle navigation">☰</button><div class="portal-links"><a href="drivers.html">Drivers</a><a class="active" href="vehicles.html">Vehicles</a><a href="owners.html">Car owners</a><a href="garage.html">Garage</a><a href="fleet.html">Fleet</a></div><a class="nav-cta" href="drivers.html#apply">Apply now ↗</a></nav></header>
+  <main>
+    <div class="crumb shell"><a href="index.html">Home</a> / Vehicles</div>
+    <section class="page-hero"><div class="shell"><p class="eyebrow"><i></i>Vehicle catalogue</p><h1>Find your<br><span>earning vehicle.</span></h1><p class="page-lead">Explore demo fleet availability and choose a road-ready vehicle that fits your ride-hailing work.</p></div></section>
+    <section class="section"><div class="shell"><div class="filters"><button class="active" data-status-filter="all">All vehicles</button><button data-status-filter="available">Available now</button><button data-status-filter="active">Assigned</button><button data-status-filter="service">In service</button><select id="vehicle-category" aria-label="Filter by category"><option value="all">All categories</option><option>Sedan</option><option>Hatchback</option><option>Wagon</option><option>7-seater</option></select></div><div class="vehicle-grid" id="vehicle-grid"></div></div></section>
+  </main>
+  <footer class="portal-footer"><div class="shell footer-row"><span>© <b data-year></b> Tripple AAA</span><nav><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="admin.html">Operations demo</a></nav><span>Daily lease: KES 1,500</span></div></footer>
+</body></html>

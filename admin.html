@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#080808">
+  <title>Operations Demo | Tripple AAA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/data.js" defer></script><script src="js/admin.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="admin-brand" href="index.html"><span><i></i><i></i><i></i></span><b>Tripple AAA</b></a>
+    <nav aria-label="Operations navigation">
+      <button class="active" data-view="overview"><i>▦</i><span>Overview</span></button>
+      <button data-view="applications"><i>♙</i><span>Applications</span><b id="application-badge">0</b></button>
+      <button data-view="vehicles"><i>◇</i><span>Vehicles</span></button>
+      <button data-view="payments"><i>◫</i><span>Payments</span></button>
+      <button data-view="maintenance"><i>⌁</i><span>Maintenance</span></button>
+      <button data-view="bookings"><i>▤</i><span>Bookings</span></button>
+    </nav>
+    <div class="side-bottom"><button id="reset-demo"><i>↺</i><span>Reset demo data</span></button><a href="index.html"><i>←</i><span>Back to website</span></a></div>
+  </aside>
+
+  <main class="admin-main">
+    <header class="admin-header">
+      <button class="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+      <div><small>TRIPPLE AAA / OPERATIONS</small><h1 id="view-title">Fleet overview</h1></div>
+      <div class="header-actions"><button class="search-button">⌕ <span>Search records</span><kbd>⌘ K</kbd></button><button class="notice-button" aria-label="Notifications">•</button><div class="admin-user"><span>TA</span><div><b>Demo Admin</b><small>Operations</small></div></div></div>
+    </header>
+
+    <div class="demo-banner"><i>i</i><p><strong>Interactive demo mode.</strong> Records are stored only in this browser. Authentication and Supabase connection are prepared but not active.</p><button id="dismiss-banner">×</button></div>
+
+    <section class="admin-view active" id="overview-view">
+      <div class="period-row"><p>Wednesday, 29 July 2026</p><div><button class="active">Today</button><button>7 days</button><button>30 days</button><button>Export</button></div></div>
+      <div class="kpi-grid">
+        <article><div><span>Active vehicles</span><i class="positive">↗ 6.7%</i></div><strong id="kpi-active">0</strong><small>Currently assigned and earning</small><em>◇</em></article>
+        <article><div><span>Today’s collections</span><i class="positive">↗ On track</i></div><strong id="kpi-collections">KES 0</strong><small>KES 1,500 per paid driver</small><em>◫</em></article>
+        <article><div><span>Payment rate</span><i class="warning">1 overdue</i></div><strong id="kpi-rate">0%</strong><small>Daily collection performance</small><em>✓</em></article>
+        <article><div><span>Open service jobs</span><i>Live</i></div><strong id="kpi-service">0</strong><small>Scheduled or in progress</small><em>⌁</em></article>
+      </div>
+      <div class="overview-grid">
+        <article class="panel earnings-chart">
+          <div class="panel-head"><div><h2>Daily collections</h2><p>Lease payments received this week</p></div><select><option>This week</option></select></div>
+          <div class="chart-summary"><strong>KES 43,500</strong><span>↗ 9.2% vs last week</span></div>
+          <div class="admin-bars"><div style="--h:45%"><span>Mon</span></div><div style="--h:63%"><span>Tue</span></div><div style="--h:56%"><span>Wed</span></div><div style="--h:78%"><span>Thu</span></div><div style="--h:69%"><span>Fri</span></div><div class="current" style="--h:91%"><span>Sat</span></div><div style="--h:39%"><span>Sun</span></div></div>
+        </article>
+        <article class="panel fleet-health">
+          <div class="panel-head"><div><h2>Fleet health</h2><p>Current vehicle status</p></div><i class="live"></i></div>
+          <div class="health-body"><div class="health-ring"><div><strong id="health-total">0</strong><span>vehicles</span></div></div><ul id="health-legend"></ul></div>
+        </article>
+      </div>
+      <div class="overview-grid lower">
+        <article class="panel">
+          <div class="panel-head"><div><h2>Recent payments</h2><p>Latest daily lease collections</p></div><button data-jump="payments">View all →</button></div>
+          <div class="compact-table" id="recent-payments"></div>
+        </article>
+        <article class="panel attention">
+          <div class="panel-head"><div><h2>Needs attention</h2><p>Operational exceptions</p></div><span id="attention-count">0</span></div>
+          <div id="attention-list"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="admin-view" id="applications-view">
+      <div class="view-toolbar"><div><h2>Applications & enquiries</h2><p>Driver, vehicle-owner, and general enquiries from the website.</p></div><button class="primary-action" data-export="enquiries">Export CSV ↗</button></div>
+      <div class="data-panel"><div class="table-tools"><input id="application-search" type="search" placeholder="Search name, phone, or reference"><select id="application-filter"><option value="all">All types</option><option value="driver">Drivers</option><option value="owner">Car owners</option><option value="contact">General</option></select></div><div class="data-table" id="applications-table"></div></div>
+    </section>
+
+    <section class="admin-view" id="vehicles-view">
+      <div class="view-toolbar"><div><h2>Vehicle operations</h2><p>Availability, assignment, lease rate, and upcoming service.</p></div><a class="primary-action" href="vehicles.html">Public catalogue ↗</a></div>
+      <div class="data-panel"><div class="table-tools"><input id="vehicle-search" type="search" placeholder="Search plate, make, model, or driver"><select id="vehicle-filter"><option value="all">All statuses</option><option value="available">Available</option><option value="active">Active</option><option value="service">In service</option></select></div><div class="data-table" id="vehicles-table"></div></div>
+    </section>
+
+    <section class="admin-view" id="payments-view">
+      <div class="view-toolbar"><div><h2>Daily lease payments</h2><p>Track KES 1,500 collections, payment methods, and arrears.</p></div><button class="primary-action" id="open-payment-modal">Record payment +</button></div>
+      <div class="payment-summary"><article><span>Daily rate</span><strong>KES 1,500</strong></article><article><span>Collected today</span><strong id="payments-collected">KES 0</strong></article><article><span>Outstanding records</span><strong id="payments-overdue">0</strong></article></div>
+      <div class="data-panel"><div class="table-tools"><input id="payment-search" type="search" placeholder="Search driver, vehicle, or reference"><button data-export="payments">Export CSV</button></div><div class="data-table" id="payments-table"></div></div>
+    </section>
+
+    <section class="admin-view" id="maintenance-view">
+      <div class="view-toolbar"><div><h2>Maintenance schedule</h2><p>Upcoming service, active repairs, costs, and vehicle downtime.</p></div><button class="primary-action" id="open-maintenance-modal">Schedule service +</button></div>
+      <div class="maintenance-board" id="maintenance-board"></div>
+    </section>
+
+    <section class="admin-view" id="bookings-view">
+      <div class="view-toolbar"><div><h2>Garage bookings</h2><p>Requests submitted through the garage booking journey.</p></div><a class="primary-action" href="garage.html#book">New public booking ↗</a></div>
+      <div class="data-panel"><div class="table-tools"><input id="booking-search" type="search" placeholder="Search customer, vehicle, or service"><select id="booking-filter"><option value="all">All statuses</option><option>pending</option><option>confirmed</option><option>completed</option></select></div><div class="data-table" id="bookings-table"></div></div>
+    </section>
+  </main>
+
+  <dialog id="payment-modal">
+    <form method="dialog" id="payment-form"><div class="modal-head"><div><small>NEW TRANSACTION</small><h2>Record daily payment</h2></div><button type="button" data-close-dialog="payment-modal" aria-label="Close">×</button></div><label>Driver<input name="driver" required></label><label>Vehicle registration<input name="vehicle" required></label><label>Amount<input name="amount" type="number" value="1500" min="1" required></label><label>Method<select name="method"><option>M-Pesa</option><option>Cash</option><option>Bank</option></select></label><div class="modal-actions"><button type="button" data-close-dialog="payment-modal">Cancel</button><button class="primary-action" value="default">Save payment</button></div></form>
+  </dialog>
+
+  <dialog id="maintenance-modal">
+    <form method="dialog" id="maintenance-form"><div class="modal-head"><div><small>MAINTENANCE</small><h2>Schedule service</h2></div><button type="button" data-close-dialog="maintenance-modal" aria-label="Close">×</button></div><label>Vehicle registration<input name="vehicle" required></label><label>Service or repair<input name="type" required></label><label>Due date<input name="due" type="date" required></label><label>Estimated cost<input name="cost" type="number" min="0" value="0"></label><div class="modal-actions"><button type="button" data-close-dialog="maintenance-modal">Cancel</button><button class="primary-action" value="default">Schedule service</button></div></form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

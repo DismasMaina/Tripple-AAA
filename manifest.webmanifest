@@ -1,0 +1,17 @@
+{
+  "name": "Tripple AAA Mobility",
+  "short_name": "Tripple AAA",
+  "description": "Vehicle leasing, fleet management and garage services in Kenya.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#070707",
+  "theme_color": "#070707",
+  "icons": [
+    {
+      "src": "/assets/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
