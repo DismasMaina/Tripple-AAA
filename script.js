@@ -114,6 +114,12 @@ const intentCopy = {
   }
 };
 
+function createReference(prefix) {
+  const values = crypto.getRandomValues(new Uint32Array(2));
+  const digits = `${values[0].toString().padStart(10, "0")}${values[1].toString().padStart(10, "0")}`;
+  return `${prefix}-${digits}`;
+}
+
 function selectIntent(value) {
   intentInput.value = value;
   intentTabs.forEach((tab) => tab.classList.toggle("active", tab.dataset.value === value));
@@ -129,6 +135,7 @@ function selectIntent(value) {
   formTitle.textContent = intentCopy[value].title;
   submitLabel.textContent = intentCopy[value].submit;
   applyForm.querySelector(".success-message").classList.remove("show");
+  applyForm.querySelector(".success-message").classList.remove("error");
   applyForm.querySelector(".submit").disabled = false;
   applyForm.querySelector(".submit span").textContent = "↗";
 }
@@ -143,7 +150,7 @@ applyForm.querySelectorAll(".fields input, .fields select").forEach((field) => {
   field.addEventListener("change", () => field.closest("label").classList.remove("invalid"));
 });
 
-applyForm.addEventListener("submit", (event) => {
+applyForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   let valid = true;
 
@@ -161,7 +168,7 @@ applyForm.addEventListener("submit", (event) => {
 
   if (!valid) return;
 
-  const reference = `TAAA-${Date.now().toString().slice(-7)}`;
+  const reference = createReference("TAAA");
   const submission = Object.fromEntries(new FormData(applyForm).entries());
   submission.reference = reference;
   submission.type =
@@ -170,34 +177,46 @@ applyForm.addEventListener("submit", (event) => {
   submission.status = "new";
   submission.submittedAt = new Date().toISOString();
 
+  const submit = applyForm.querySelector(".submit");
+  const successMessage = applyForm.querySelector(".success-message");
+  submit.disabled = true;
+  submitLabel.textContent = "Submitting securely…";
+  submit.querySelector("span").textContent = "…";
+  successMessage.classList.remove("error");
+
   try {
     if (submission.type === "garage") {
-      TAAAData.addBooking({
+      await TAAAData.addBooking({
         id: reference.replace("TAAA", "SRV"),
         customer: submission.name,
         phone: submission.phone,
         vehicle: submission.service_registration,
         service: submission.service_type,
         date: submission.service_date,
-        status: "pending"
+        status: "pending",
+        details: submission
       });
     } else {
-      TAAAData.addEnquiry(submission);
+      await TAAAData.addEnquiry(submission);
     }
   } catch {
-    // The confirmation still works when browser privacy settings block local storage.
+    submit.disabled = false;
+    submitLabel.textContent = "Try submission again";
+    submit.querySelector("span").textContent = "↗";
+    document.getElementById("success-title").textContent = "Submission failed.";
+    document.getElementById("success-detail").textContent = "We could not securely send your request. Check your connection and try again.";
+    successMessage.classList.add("show", "error");
+    return;
   }
 
-  const submit = applyForm.querySelector(".submit");
-  submit.disabled = true;
   submitLabel.textContent = intentInput.value === "Garage service" ? "Booking request received" : "Application received";
   submit.querySelector("span").textContent = "✓";
   document.getElementById("success-title").textContent =
     intentInput.value === "Garage service" ? "Service booking requested." :
     intentInput.value === "Vehicle partnership" ? "Vehicle details received." :
     "Driver application received.";
-  document.getElementById("success-detail").textContent = `Reference ${reference}. Your enquiry has been saved on this device.`;
-  applyForm.querySelector(".success-message").classList.add("show");
+  document.getElementById("success-detail").textContent = `Reference ${reference}. Your request was submitted securely.`;
+  successMessage.classList.add("show");
 });
 
 const serviceDate = applyForm.querySelector('input[name="service_date"]');

@@ -20,6 +20,7 @@ npm run dev
 - Fleet-management product page
 - Interactive operations dashboard at `admin.html`
 - Browser-based support chatbot with guided answers
+- Supabase-backed public application and garage-booking intake
 - Local demo persistence and CSV export
 - PWA manifest and service worker
 - SEO files, security headers, and Vercel configuration
@@ -27,14 +28,13 @@ npm run dev
 
 ## Demo behavior
 
-Customer submissions are stored in browser `localStorage` and appear in `admin.html`. This allows all workflows to be tested without external accounts. The dashboard is not authenticated in demo mode and must not be treated as production-ready access control.
+Public application and booking forms are written to RLS-protected Supabase tables and mirrored to browser `localStorage` for the interactive demo. The dashboard reads only browser-local demo records; it is not authenticated and must not be treated as production-ready access control.
 
 ## Production checklist
 
 1. Verify business phone, email, address, domain, policies, and testimonials.
-2. Connect a production database and replace the local adapter in `js/data.js`.
-3. Add staff authentication and authorization.
-4. Connect email/WhatsApp/SMS notifications.
-5. Connect M-Pesa Daraja through a server-side or Edge Function integration.
-6. Replace demo statistics and catalogue images with verified data.
-7. Have Kenyan counsel approve the legal drafts.
+2. Add staff authentication and authorization for remote submissions.
+3. Connect email/WhatsApp/SMS notifications.
+4. Connect M-Pesa Daraja through a server-side or Edge Function integration.
+5. Replace demo statistics and catalogue images with verified data.
+6. Have Kenyan counsel approve the legal drafts.

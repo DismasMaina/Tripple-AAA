@@ -1,5 +1,7 @@
-/* Shared demo data layer. Replace this adapter with Supabase queries at launch. */
+/* Shared demo data plus secure public-intake writes to Supabase. */
 (function () {
+  const SUPABASE_URL = "https://viigieyhpeazutadspoc.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_a73EJmSBWKITFH4HukIpew_E4usQW9y";
   const KEYS = {
     enquiries: "trippleAAAEnquiries",
     payments: "trippleAAAPayments",
@@ -58,6 +60,70 @@
     if (!existing) write(key, data);
   }
 
+  function detailsFrom(record, excludedKeys) {
+    return Object.fromEntries(Object.entries(record).flatMap(([key, value]) => {
+      if (excludedKeys.includes(key) || value === undefined || value === null || value === "") return [];
+      if (typeof File !== "undefined" && value instanceof File) {
+        return value.name ? [[key, { name: value.name, size: value.size, type: value.type }]] : [];
+      }
+      return [[key, value]];
+    }));
+  }
+
+  async function insert(table, payload) {
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 12000);
+    try {
+      const response = await fetch(`${SUPABASE_URL}/rest/v1/${table}`, {
+        method: "POST",
+        headers: {
+          apikey: SUPABASE_PUBLISHABLE_KEY,
+          "Content-Type": "application/json",
+          Prefer: "return=minimal"
+        },
+        body: JSON.stringify(payload),
+        cache: "no-store",
+        credentials: "omit",
+        signal: controller.signal
+      });
+      if (!response.ok) {
+        const error = await response.json().catch(() => ({}));
+        throw new Error(error.message || `Submission failed (${response.status})`);
+      }
+      return true;
+    } finally {
+      window.clearTimeout(timeout);
+    }
+  }
+
+  function syncEnquiry(enquiry) {
+    const excluded = ["reference", "type", "name", "phone", "email", "status", "submittedAt"];
+    return insert("enquiries", {
+      reference: enquiry.reference,
+      type: enquiry.type,
+      name: enquiry.name,
+      phone: enquiry.phone,
+      email: enquiry.email || null,
+      status: "new",
+      details: detailsFrom(enquiry, excluded),
+      submitted_at: enquiry.submittedAt || new Date().toISOString()
+    });
+  }
+
+  function syncBooking(booking) {
+    const excluded = ["id", "reference", "customer", "phone", "vehicle", "service", "date", "status", "details"];
+    return insert("bookings", {
+      reference: booking.reference || booking.id,
+      customer: booking.customer,
+      phone: booking.phone,
+      vehicle_registration: booking.vehicle,
+      service: booking.service,
+      booking_date: booking.date,
+      status: "pending",
+      details: booking.details || detailsFrom(booking, excluded)
+    });
+  }
+
   ensureSeed(KEYS.vehicles, seedVehicles);
   ensureSeed(KEYS.payments, seedPayments);
   ensureSeed(KEYS.bookings, seedBookings);
@@ -74,15 +140,19 @@
     savePayments: (rows) => write(KEYS.payments, rows),
     saveBookings: (rows) => write(KEYS.bookings, rows),
     saveMaintenance: (rows) => write(KEYS.maintenance, rows),
-    addEnquiry(enquiry) {
+    async addEnquiry(enquiry) {
+      await syncEnquiry(enquiry);
       const rows = this.enquiries();
       rows.unshift(enquiry);
-      return write(KEYS.enquiries, rows);
+      write(KEYS.enquiries, rows);
+      return true;
     },
-    addBooking(booking) {
+    async addBooking(booking) {
+      await syncBooking(booking);
       const rows = this.bookings();
       rows.unshift(booking);
-      return write(KEYS.bookings, rows);
+      write(KEYS.bookings, rows);
+      return true;
     },
     resetDemo() {
       write(KEYS.vehicles, seedVehicles);

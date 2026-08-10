@@ -16,11 +16,13 @@
   }
 
   function reference(prefix) {
-    return `${prefix}-${Date.now().toString().slice(-7)}`;
+    const values = crypto.getRandomValues(new Uint32Array(2));
+    const digits = `${values[0].toString().padStart(10, "0")}${values[1].toString().padStart(10, "0")}`;
+    return `${prefix}-${digits}`;
   }
 
   document.querySelectorAll("[data-enquiry-form]").forEach((form) => {
-    form.addEventListener("submit", (event) => {
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (!form.checkValidity()) {
         form.reportValidity();
@@ -34,24 +36,40 @@
       row.status = "new";
       row.submittedAt = new Date().toISOString();
 
-      if (type === "garage") {
-        TAAAData.addBooking({
-          id: ref,
-          customer: row.name,
-          phone: row.phone,
-          vehicle: row.registration,
-          service: row.service,
-          date: row.date,
-          status: "pending"
-        });
-      } else {
-        TAAAData.addEnquiry(row);
+      const message = form.querySelector(".form-message");
+      const submit = form.querySelector('[type="submit"]');
+      const originalLabel = submit.textContent;
+      submit.disabled = true;
+      submit.textContent = "Submitting securely…";
+      message.textContent = "";
+      message.classList.remove("show");
+
+      try {
+        if (type === "garage") {
+          await TAAAData.addBooking({
+            id: ref,
+            customer: row.name,
+            phone: row.phone,
+            vehicle: row.registration,
+            service: row.service,
+            date: row.date,
+            status: "pending",
+            details: row
+          });
+        } else {
+          await TAAAData.addEnquiry(row);
+        }
+      } catch {
+        message.textContent = "We could not securely submit your request. Check your connection and try again.";
+        message.classList.add("show");
+        submit.disabled = false;
+        submit.textContent = originalLabel;
+        return;
       }
 
-      const message = form.querySelector(".form-message");
-      message.textContent = `Request received. Your reference is ${ref}. This demo has saved it on this device.`;
+      message.textContent = `Request received. Your reference is ${ref}. It was submitted securely.`;
       message.classList.add("show");
-      form.querySelector('[type="submit"]').disabled = true;
+      submit.textContent = "Request submitted ✓";
     });
   });
 

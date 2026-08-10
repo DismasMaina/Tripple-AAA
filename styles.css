@@ -167,6 +167,8 @@ h1 span, h2 span { color: var(--yellow); }
   .hero h1{font-size:47px}.status-pill{font-size:8px}.app-body{padding:13px}.balance-card{padding:16px}.app-stats article{padding:12px}.metrics-grid{gap:25px 0}.metric{padding-left:14px}.metric>span{display:none}.process-card{padding:23px}.owner-visual{min-height:470px}.photo-card{bottom:40px}.owner-income{right:0}.income-top strong{font-size:20px}.footer-main{grid-template-columns:1fr}
 }
 
+.success-message.error{background:#f8e4e4}.success-message.error>i{background:#b32c2c}.success-message.error p{color:#7d3333}
+
 @media (prefers-reduced-motion: reduce) {
   html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}
 }
