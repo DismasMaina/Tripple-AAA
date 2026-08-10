@@ -19,10 +19,10 @@ npm run dev
 - Garage booking journey
 - Fleet-management product page
 - Interactive operations dashboard at `admin.html`
+- Browser-based support chatbot with guided answers
 - Local demo persistence and CSV export
-- Supabase CLI project, RLS migration, storage policies, and seed data
 - PWA manifest and service worker
-- SEO files, security headers, Vercel and Netlify configuration
+- SEO files, security headers, and Vercel configuration
 - Draft privacy and website terms
 
 ## Demo behavior
@@ -32,8 +32,8 @@ Customer submissions are stored in browser `localStorage` and appear in `admin.h
 ## Production checklist
 
 1. Verify business phone, email, address, domain, policies, and testimonials.
-2. Connect a Supabase project and replace the local adapter in `js/data.js`.
-3. Add staff authentication and set roles in Supabase `app_metadata`.
+2. Connect a production database and replace the local adapter in `js/data.js`.
+3. Add staff authentication and authorization.
 4. Connect email/WhatsApp/SMS notifications.
 5. Connect M-Pesa Daraja through a server-side or Edge Function integration.
 6. Replace demo statistics and catalogue images with verified data.

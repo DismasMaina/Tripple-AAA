@@ -69,7 +69,7 @@
       vehicleGrid.innerHTML = rows.length ? rows.map((vehicle) => `
         <article class="vehicle-card">
           <div class="vehicle-image">
-            <img src="${vehicle.image}" alt="${vehicle.make} ${vehicle.model}" loading="lazy">
+            <img src="${vehicle.image}" width="1774" height="887" alt="${vehicle.make} ${vehicle.model}" loading="lazy" decoding="async">
             <span class="status ${vehicle.status}">${vehicle.status}</span>
           </div>
           <div class="vehicle-body">

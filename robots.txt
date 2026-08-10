@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 
-Sitemap: https://trippleaaa.co.ke/sitemap.xml
+Sitemap: https://tripple-aaa.vercel.app/sitemap.xml
