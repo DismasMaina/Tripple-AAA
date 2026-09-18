@@ -1,4 +1,4 @@
-const CACHE = "tripple-aaa-v5";
+const CACHE = "tripple-aaa-v6";
 const ASSETS = [
   "/",
   "/index.html",

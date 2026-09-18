@@ -1,48 +1,68 @@
 (function () {
   const answers = [
     {
-      words: ["driver", "drive", "apply", "application", "requirements", "licence", "license", "psv"],
+      words: [
+        "driver",
+        "drive",
+        "apply",
+        "application",
+        "requirements",
+        "licence",
+        "license",
+        "psv",
+      ],
       text: "Drivers can apply with a valid Kenyan driving licence, National ID, KRA PIN, PSV status, and certificate of good conduct.",
-      link: { label: "Start a driver application", href: "/drivers.html#apply" }
+      link: {
+        label: "Start a driver application",
+        href: "/drivers.html#apply",
+      },
     },
     {
       words: ["price", "cost", "rate", "lease", "payment", "pay"],
       text: "The advertised vehicle lease is KES 1,500 per day. Final deposit, payment schedule, and responsibilities are confirmed in the lease agreement.",
-      link: { label: "See driver details", href: "/drivers.html" }
+      link: { label: "See driver details", href: "/drivers.html" },
     },
     {
       words: ["vehicle", "car", "available", "automatic", "fleet"],
-      text: "You can browse the current demo vehicle catalogue and filter cars by availability and category.",
-      link: { label: "Browse vehicles", href: "/vehicles.html" }
+      text: "You can browse the vehicle catalogue and filter cars by availability and category.",
+      link: { label: "Browse vehicles", href: "/vehicles.html" },
     },
     {
       words: ["owner", "partner", "list", "income", "earnings"],
       text: "Vehicle owners can submit their car details for inspection and partnership review. Returns depend on the final operating agreement.",
-      link: { label: "Partner as a car owner", href: "/owners.html#apply" }
+      link: { label: "Partner as a car owner", href: "/owners.html#list-car" },
     },
     {
       words: ["garage", "service", "repair", "maintenance", "booking", "book"],
-      text: "Tripple AAA offers service booking for routine maintenance, diagnostics, tyres, brakes, and related garage work.",
-      link: { label: "Book garage service", href: "/garage.html" }
+      text: "Tripple A Fleet offers service booking for routine maintenance, diagnostics, tyres, brakes, and related garage work.",
+      link: { label: "Book garage service", href: "/garage.html" },
     },
     {
-      words: ["contact", "phone", "email", "whatsapp", "location", "human", "person"],
-      text: "Use the contact page to reach the Tripple AAA team. Please note that the current public contact details are still marked as placeholders.",
-      link: { label: "Open contact page", href: "/contact.html" }
+      words: [
+        "contact",
+        "phone",
+        "email",
+        "whatsapp",
+        "location",
+        "human",
+        "person",
+      ],
+      text: "Use the secure contact form to reach the Tripple A Fleet team about driving, vehicle partnerships, garage service, or fleet management.",
+      link: { label: "Open contact page", href: "/contact.html" },
     },
     {
       words: ["hello", "hi", "hey", "morning", "afternoon"],
-      text: "Hello! I can help with driver applications, the KES 1,500 daily lease, available vehicles, owner partnerships, or garage bookings."
-    }
+      text: "Hello! I can help with driver applications, the KES 1,500 daily lease, available vehicles, owner partnerships, or garage bookings.",
+    },
   ];
 
   const root = document.createElement("aside");
   root.className = "taaa-chatbot";
   root.innerHTML = `
-    <section class="taaa-chat-panel" id="taaa-chat-panel" aria-label="Tripple AAA support chat" hidden>
+    <section class="taaa-chat-panel" id="taaa-chat-panel" aria-label="Tripple A Fleet support chat" hidden>
       <header class="taaa-chat-header">
         <span class="taaa-chat-mark" aria-hidden="true">///</span>
-        <div class="taaa-chat-heading"><strong>Tripple AAA Assistant</strong><span>Quick answers · No chat data is sent</span></div>
+        <div class="taaa-chat-heading"><strong>Tripple A Fleet Assistant</strong><span>Quick answers · No chat data is sent</span></div>
         <button class="taaa-chat-close" type="button" aria-label="Close chat">×</button>
       </header>
       <div class="taaa-chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
@@ -89,18 +109,26 @@
 
   function reply(question) {
     const normalized = question.toLowerCase();
-    const match = answers.find((answer) => answer.words.some((word) => normalized.includes(word)));
+    const match = answers.find((answer) =>
+      answer.words.some((word) => normalized.includes(word)),
+    );
     const response = match || {
       text: "I’m not sure about that yet. Try asking about driver applications, lease pricing, vehicles, owner partnerships, garage service, or contact details.",
-      link: { label: "Contact the team", href: "/contact.html" }
+      link: { label: "Contact the team", href: "/contact.html" },
     };
-    window.setTimeout(() => addMessage(response.text, "bot", response.link), 180);
+    window.setTimeout(
+      () => addMessage(response.text, "bot", response.link),
+      180,
+    );
   }
 
   function setOpen(open) {
     panel.hidden = !open;
     launcher.setAttribute("aria-expanded", String(open));
-    launcher.setAttribute("aria-label", open ? "Close support chat" : "Open support chat");
+    launcher.setAttribute(
+      "aria-label",
+      open ? "Close support chat" : "Open support chat",
+    );
     if (open) input.focus();
   }
 
@@ -124,5 +152,5 @@
     });
   });
 
-  addMessage("Hi! How can I help you move with Tripple AAA today?", "bot");
+  addMessage("Hi! How can I help you move with Tripple A Fleet today?", "bot");
 })();

@@ -1,21 +1,191 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Book vehicle servicing, diagnostics, repairs and inspections with Tripple AAA Garage in Nairobi.">
-  <title>Garage Services | Tripple AAA</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/portal.css"><link rel="stylesheet" href="css/chatbot.css"><link rel="manifest" href="manifest.webmanifest">
-  <script src="js/data.js" defer></script><script src="js/portal.js" defer></script><script src="js/chatbot.js" defer></script>
-</head>
-<body>
-  <header class="portal-nav"><nav class="shell"><a class="portal-brand" href="index.html"><span class="portal-mark"><i></i><i></i><i></i></span>Tripple <b>AAA</b></a><button class="mobile-menu">☰</button><div class="portal-links"><a href="drivers.html">Drivers</a><a href="vehicles.html">Vehicles</a><a href="owners.html">Car owners</a><a class="active" href="garage.html">Garage</a><a href="fleet.html">Fleet</a></div><a class="nav-cta" href="#book">Book service ↗</a></nav></header>
-  <main>
-    <div class="crumb shell"><a href="index.html">Home</a> / Garage</div>
-    <section class="page-hero"><div class="shell page-hero-grid"><div><p class="eyebrow"><i></i>Tripple AAA Garage</p><h1>Protect uptime.<br><span>Book with clarity.</span></h1><p class="page-lead">Servicing, diagnostics, repairs, and inspections designed for working vehicles that cannot afford unnecessary downtime.</p><div class="hero-actions"><a class="btn btn-primary" href="#book">Book a service ↗</a><a class="btn" href="#services">View services →</a></div></div><aside class="hero-card"><small>GARAGE STATUS</small><strong><span>OPEN</span> Today</strong><p>Operating hours and location shown here are placeholders until verified by Tripple AAA.</p><div class="rate-list"><div><b>Inspect</b><span>Find issues</span></div><div><b>Repair</b><span>Restore safety</span></div><div><b>Track</b><span>Keep history</span></div></div></aside></div></section>
-    <section class="section" id="services"><div class="shell"><div class="section-head"><h2>Everything your car<br><span>needs to keep moving.</span></h2><p>Service prices can be added once Tripple AAA confirms its approved rate card.</p></div><div class="card-grid"><article class="info-card"><span>⌁</span><h3>Routine servicing</h3><p>Oil, filters, brakes, fluids, and scheduled inspection.</p><small>REQUEST A QUOTE</small></article><article class="info-card"><span>⚙</span><h3>Diagnostics & repair</h3><p>Fault scanning, mechanical diagnosis, and approved repair work.</p><small>REQUEST A QUOTE</small></article><article class="info-card"><span>✓</span><h3>Fleet inspection</h3><p>Roadworthiness, safety, and preventive vehicle checks.</p><small>REQUEST A QUOTE</small></article></div></div></section>
-    <section class="section form-section" id="book"><div class="shell form-layout"><div class="form-copy"><p class="eyebrow"><i></i>Service booking</p><h2>Reserve your<br><span>preferred date.</span></h2><p>Your booking request is submitted securely for review by the garage team.</p></div><form class="form-card" data-enquiry-form="garage"><h3>Book garage service</h3><div class="form-grid"><label><span>Full name</span><input name="name" required></label><label><span>Phone</span><input name="phone" type="tel" required></label><label><span>Registration</span><input name="registration" required></label><label><span>Vehicle</span><input name="vehicle" placeholder="Make and model" required></label><label><span>Service</span><select name="service" required><option value="">Choose service</option><option>Routine servicing</option><option>Diagnostics</option><option>Repair</option><option>Fleet inspection</option><option>Other</option></select></label><label><span>Preferred date</span><input name="date" type="date" required></label><label class="full"><span>Describe the issue</span><textarea name="notes" required></textarea></label></div><button class="btn btn-primary" type="submit">Request booking ↗</button><div class="form-message" role="status"></div></form></div></section>
-  </main>
-  <footer class="portal-footer"><div class="shell footer-row"><span>© <b data-year></b> Tripple AAA</span><nav><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="admin.html">Operations demo</a></nav><span>Nairobi, Kenya</span></div></footer>
-</body></html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Book vehicle servicing, diagnostics, repairs and inspections with Tripple A Fleet Limited garage support."
+    />
+    <title>Garage Services | Tripple A Fleet Limited</title>
+    <link rel="canonical" href="https://tripple-aaa.vercel.app/garage.html" />
+    <link rel="icon" href="assets/app-icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/portal.css" />
+    <link rel="stylesheet" href="css/chatbot.css" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <script src="js/data.js" defer></script>
+    <script src="js/portal.js" defer></script>
+    <script src="js/chatbot.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="portal-nav">
+      <nav class="shell">
+        <a class="portal-brand" href="index.html"
+          ><span class="portal-mark"><i></i><i></i><i></i></span>Tripple
+          <b>A Fleet</b></a
+        ><button class="mobile-menu" type="button" aria-label="Open navigation">
+          ☰
+        </button>
+        <div class="portal-links" id="portal-links">
+          <a href="drivers.html">Drivers</a><a href="vehicles.html">Vehicles</a
+          ><a href="owners.html">Car owners</a
+          ><a class="active" aria-current="page" href="garage.html">Garage</a
+          ><a href="fleet.html">Fleet</a>
+        </div>
+        <a class="nav-cta" href="#book">Book service ↗</a>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="crumb shell"><a href="index.html">Home</a> / Garage</div>
+      <section class="page-hero">
+        <div class="shell page-hero-grid">
+          <div>
+            <p class="eyebrow"><i></i>Tripple A Fleet Garage</p>
+            <h1>Protect uptime.<br /><span>Book with clarity.</span></h1>
+            <p class="page-lead">
+              Servicing, diagnostics, repairs, and inspections designed for
+              working vehicles that cannot afford unnecessary downtime.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#book">Book a service ↗</a
+              ><a class="btn" href="#services">View services →</a>
+            </div>
+          </div>
+          <aside class="hero-card">
+            <small>GARAGE STATUS</small><strong><span>OPEN</span> Today</strong>
+            <p>
+              Operating hours and location shown here are placeholders until
+              verified by Tripple A Fleet Limited.
+            </p>
+            <div class="rate-list">
+              <div><b>Inspect</b><span>Find issues</span></div>
+              <div><b>Repair</b><span>Restore safety</span></div>
+              <div><b>Track</b><span>Keep history</span></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+      <section class="section" id="services">
+        <div class="shell">
+          <div class="section-head">
+            <h2>Everything your car<br /><span>needs to keep moving.</span></h2>
+            <p>
+              Service prices can be added once Tripple A Fleet Limited confirms
+              its approved rate card.
+            </p>
+          </div>
+          <div class="card-grid">
+            <article class="info-card">
+              <span>⌁</span>
+              <h3>Routine servicing</h3>
+              <p>Oil, filters, brakes, fluids, and scheduled inspection.</p>
+              <small>REQUEST A QUOTE</small>
+            </article>
+            <article class="info-card">
+              <span>⚙</span>
+              <h3>Diagnostics & repair</h3>
+              <p>
+                Fault scanning, mechanical diagnosis, and approved repair work.
+              </p>
+              <small>REQUEST A QUOTE</small>
+            </article>
+            <article class="info-card">
+              <span>✓</span>
+              <h3>Fleet inspection</h3>
+              <p>Roadworthiness, safety, and preventive vehicle checks.</p>
+              <small>REQUEST A QUOTE</small>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="section form-section" id="book">
+        <div class="shell form-layout">
+          <div class="form-copy">
+            <p class="eyebrow"><i></i>Service booking</p>
+            <h2>Reserve your<br /><span>preferred date.</span></h2>
+            <p>
+              Send your preferred date and service need. The garage team will
+              confirm availability before the booking is final.
+            </p>
+          </div>
+          <form class="form-card" data-enquiry-form="garage">
+            <h3>Book garage service</h3>
+            <div class="form-grid">
+              <label
+                ><span>Full name</span
+                ><input
+                  name="name"
+                  minlength="2"
+                  maxlength="120"
+                  autocomplete="name"
+                  required /></label
+              ><label
+                ><span>Phone</span
+                ><input
+                  name="phone"
+                  type="tel"
+                  autocomplete="tel"
+                  inputmode="tel"
+                  required /></label
+              ><label
+                ><span>Registration</span
+                ><input name="registration" maxlength="32" required /></label
+              ><label
+                ><span>Vehicle</span
+                ><input
+                  name="vehicle"
+                  placeholder="Make and model"
+                  maxlength="120"
+                  required /></label
+              ><label
+                ><span>Service</span
+                ><select name="service" required>
+                  <option value="">Choose service</option>
+                  <option>Routine servicing</option>
+                  <option>Diagnostics</option>
+                  <option>Repair</option>
+                  <option>Fleet inspection</option>
+                  <option>Other</option>
+                </select></label
+              ><label
+                ><span>Preferred date</span
+                ><input name="date" type="date" required /></label
+              ><label class="full"
+                ><span>Describe the issue</span
+                ><textarea name="notes" maxlength="1000" required></textarea>
+              </label>
+            </div>
+            <p class="form-consent">
+              By submitting, you agree to be contacted about this booking and
+              acknowledge our
+              <a href="privacy.html" target="_blank" rel="noopener"
+                >privacy notice</a
+              >.
+            </p>
+            <button class="btn btn-primary" type="submit">
+              Request booking ↗
+            </button>
+            <div class="form-message" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer class="portal-footer">
+      <div class="shell footer-row">
+        <span>© <b data-year></b> Tripple A Fleet Limited</span>
+        <nav>
+          <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a
+          ><a href="contact.html">Contact</a>
+        </nav>
+        <span>Fleet support</span>
+      </div>
+    </footer>
+  </body>
+</html>

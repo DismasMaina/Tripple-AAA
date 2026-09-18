@@ -1,12 +1,58 @@
-/* Tripple AAA — premium, dependency-free UI interactions */
+/* Tripple A Fleet — premium, dependency-free UI interactions */
 
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const trippleBusiness = {
+  phone: "+254 700 000 000",
+  email: "hello@trippleafleet.com",
+  location: "London, United Kingdom",
+  whatsapp: "https://wa.me/254700000000",
+};
+
+const reducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)",
+).matches;
+
+function hydrateBusinessContact() {
+  const phoneMap = document.querySelectorAll("[data-business-phone]");
+  const emailMap = document.querySelectorAll("[data-business-email]");
+  const locationMap = document.querySelectorAll("[data-business-location]");
+  const whatsappMap = document.querySelectorAll("[data-business-whatsapp]");
+
+  phoneMap.forEach((node) => {
+    node.textContent = trippleBusiness.phone;
+    node.setAttribute(
+      "href",
+      `tel:${trippleBusiness.phone.replace(/\s+/g, "")}`,
+    );
+  });
+  emailMap.forEach((node) => {
+    node.textContent = trippleBusiness.email;
+    node.setAttribute("href", `mailto:${trippleBusiness.email}`);
+  });
+  locationMap.forEach((node) => {
+    node.textContent = trippleBusiness.location;
+  });
+  whatsappMap.forEach((node) => {
+    node.setAttribute("href", trippleBusiness.whatsapp);
+  });
+}
+
+function setSubmitState(button, labelNode, labelText, iconText, disabled) {
+  if (button) {
+    button.disabled = disabled;
+    const buttonIcon = button.querySelector("span");
+    if (buttonIcon) buttonIcon.textContent = iconText;
+  }
+  if (labelNode) labelNode.textContent = labelText;
+}
+
+hydrateBusinessContact();
 const header = document.querySelector(".site-header");
 const menuButton = document.querySelector(".menu-button");
 const navLinks = document.querySelector(".nav-links");
 
 // Sticky glass navigation and mobile menu.
 function setMenu(open) {
+  if (!menuButton || !navLinks) return;
   menuButton.classList.toggle("active", open);
   navLinks.classList.toggle("open", open);
   document.body.classList.toggle("menu-open", open);
@@ -14,23 +60,43 @@ function setMenu(open) {
   menuButton.setAttribute("aria-label", open ? "Close menu" : "Open menu");
 }
 
-menuButton.addEventListener("click", () => setMenu(!navLinks.classList.contains("open")));
-navLinks.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setMenu(false)));
-window.addEventListener("scroll", () => header.classList.toggle("scrolled", window.scrollY > 24), { passive: true });
+if (menuButton && navLinks) {
+  menuButton.addEventListener("click", () =>
+    setMenu(!navLinks.classList.contains("open")),
+  );
+  navLinks
+    .querySelectorAll("a")
+    .forEach((link) => link.addEventListener("click", () => setMenu(false)));
+}
+if (header) {
+  window.addEventListener(
+    "scroll",
+    () => header.classList.toggle("scrolled", window.scrollY > 24),
+    { passive: true },
+  );
+}
 
 // Calm, once-only entrance animation.
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (!entry.isIntersecting) return;
-    entry.target.classList.add("visible");
-    revealObserver.unobserve(entry.target);
-  });
-}, { threshold: 0.12, rootMargin: "0px 0px -35px" });
+const revealObserver =
+  typeof IntersectionObserver !== "undefined"
+    ? new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -35px" },
+      )
+    : null;
 
-document.querySelectorAll(".reveal").forEach((item, index) => {
-  item.style.transitionDelay = `${Math.min(index % 4, 3) * 55}ms`;
-  revealObserver.observe(item);
-});
+if (revealObserver) {
+  document.querySelectorAll(".reveal").forEach((item, index) => {
+    item.style.transitionDelay = `${Math.min(index % 4, 3) * 55}ms`;
+    revealObserver.observe(item);
+  });
+}
 
 // Animated product counters begin when first visible.
 function animateCounter(element) {
@@ -47,32 +113,48 @@ function animateCounter(element) {
   requestAnimationFrame(update);
 }
 
-const counterObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (!entry.isIntersecting) return;
-    animateCounter(entry.target);
-    counterObserver.unobserve(entry.target);
-  });
-}, { threshold: 0.65 });
+const counterObserver =
+  typeof IntersectionObserver !== "undefined"
+    ? new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            animateCounter(entry.target);
+            counterObserver.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.65 },
+      )
+    : null;
 
-document.querySelectorAll(".counter").forEach((counter) => counterObserver.observe(counter));
+if (counterObserver) {
+  document
+    .querySelectorAll(".counter")
+    .forEach((counter) => counterObserver.observe(counter));
+}
 
 // FAQ accordion: one clear answer at a time.
 document.querySelectorAll(".faq button").forEach((button) => {
   button.addEventListener("click", () => {
     const selected = button.closest(".faq");
+    if (!selected) return;
     const wasOpen = selected.classList.contains("open");
 
     document.querySelectorAll(".faq").forEach((item) => {
       item.classList.remove("open");
-      item.querySelector("button").setAttribute("aria-expanded", "false");
-      item.querySelector("button i").textContent = "+";
+      const faqButton = item.querySelector("button");
+      if (faqButton) {
+        faqButton.setAttribute("aria-expanded", "false");
+        const icon = faqButton.querySelector("i");
+        if (icon) icon.textContent = "+";
+      }
     });
 
     if (!wasOpen) {
       selected.classList.add("open");
       button.setAttribute("aria-expanded", "true");
-      button.querySelector("i").textContent = "−";
+      const icon = button.querySelector("i");
+      if (icon) icon.textContent = "−";
     }
   });
 });
@@ -83,14 +165,25 @@ const storyDots = [...document.querySelectorAll(".story-dots button")];
 let activeStory = 0;
 
 function showStory(index) {
+  if (!stories.length) return;
   activeStory = (index + stories.length) % stories.length;
-  stories.forEach((story, storyIndex) => story.classList.toggle("active", storyIndex === activeStory));
-  storyDots.forEach((dot, dotIndex) => dot.classList.toggle("active", dotIndex === activeStory));
+  stories.forEach((story, storyIndex) =>
+    story.classList.toggle("active", storyIndex === activeStory),
+  );
+  storyDots.forEach((dot, dotIndex) =>
+    dot.classList.toggle("active", dotIndex === activeStory),
+  );
 }
 
-document.getElementById("story-prev").addEventListener("click", () => showStory(activeStory - 1));
-document.getElementById("story-next").addEventListener("click", () => showStory(activeStory + 1));
-storyDots.forEach((dot, index) => dot.addEventListener("click", () => showStory(index)));
+const storyPrev = document.getElementById("story-prev");
+const storyNext = document.getElementById("story-next");
+if (storyPrev)
+  storyPrev.addEventListener("click", () => showStory(activeStory - 1));
+if (storyNext)
+  storyNext.addEventListener("click", () => showStory(activeStory + 1));
+storyDots.forEach((dot, index) =>
+  dot.addEventListener("click", () => showStory(index)),
+);
 
 // Form intent follows the CTA that brought the visitor here.
 const applyForm = document.getElementById("apply-form");
@@ -102,16 +195,16 @@ const submitLabel = document.getElementById("submit-label");
 const intentCopy = {
   "Driver application": {
     title: "Apply to drive.",
-    submit: "Submit driver application"
+    submit: "Submit driver application",
   },
   "Vehicle partnership": {
     title: "List your vehicle.",
-    submit: "Submit vehicle details"
+    submit: "Submit vehicle details",
   },
   "Garage service": {
     title: "Book a service.",
-    submit: "Request service booking"
-  }
+    submit: "Request service booking",
+  },
 };
 
 function createReference(prefix) {
@@ -121,112 +214,160 @@ function createReference(prefix) {
 }
 
 function selectIntent(value) {
+  if (!applyForm || !intentInput || !formTitle || !submitLabel) return;
   intentInput.value = value;
-  intentTabs.forEach((tab) => tab.classList.toggle("active", tab.dataset.value === value));
+  intentTabs.forEach((tab) =>
+    tab.classList.toggle("active", tab.dataset.value === value),
+  );
   intentFields.forEach((group) => {
     const active = group.dataset.fields === value;
     group.hidden = !active;
     group.classList.toggle("active", active);
     group.querySelectorAll("input, select").forEach((field) => {
       field.disabled = !active;
-      if (!active) field.closest("label").classList.remove("invalid");
+      const label = field.closest("label");
+      if (label && !active) label.classList.remove("invalid");
     });
   });
   formTitle.textContent = intentCopy[value].title;
   submitLabel.textContent = intentCopy[value].submit;
-  applyForm.querySelector(".success-message").classList.remove("show");
-  applyForm.querySelector(".success-message").classList.remove("error");
-  applyForm.querySelector(".submit").disabled = false;
-  applyForm.querySelector(".submit span").textContent = "↗";
+  const successMessage = applyForm.querySelector(".success-message");
+  if (successMessage) {
+    successMessage.classList.remove("show");
+    successMessage.classList.remove("error");
+  }
+  const submitButton = applyForm.querySelector(".submit");
+  if (submitButton) {
+    submitButton.disabled = false;
+    const submitSpan = submitButton.querySelector("span");
+    if (submitSpan) submitSpan.textContent = "↗";
+  }
 }
 
-intentTabs.forEach((tab) => tab.addEventListener("click", () => selectIntent(tab.dataset.value)));
-document.querySelectorAll("[data-intent]").forEach((link) => {
-  link.addEventListener("click", () => selectIntent(link.dataset.intent));
-});
-
-applyForm.querySelectorAll(".fields input, .fields select").forEach((field) => {
-  field.addEventListener("input", () => field.closest("label").classList.remove("invalid"));
-  field.addEventListener("change", () => field.closest("label").classList.remove("invalid"));
-});
-
-applyForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  let valid = true;
-
-  applyForm.querySelectorAll(".fields input, .fields select").forEach((field) => {
-    const fieldInvalid = !field.checkValidity();
-    field.closest("label").classList.toggle("invalid", fieldInvalid);
-    if (fieldInvalid) valid = false;
+if (applyForm && intentInput) {
+  intentTabs.forEach((tab) =>
+    tab.addEventListener("click", () => selectIntent(tab.dataset.value)),
+  );
+  document.querySelectorAll("[data-intent]").forEach((link) => {
+    link.addEventListener("click", () => selectIntent(link.dataset.intent));
   });
 
-  const consent = applyForm.querySelector(".consent input");
-  if (!consent.checked) {
-    consent.focus();
-    valid = false;
-  }
-
-  if (!valid) return;
-
-  const reference = createReference("TAAA");
-  const submission = Object.fromEntries(new FormData(applyForm).entries());
-  submission.reference = reference;
-  submission.type =
-    intentInput.value === "Garage service" ? "garage" :
-    intentInput.value === "Vehicle partnership" ? "owner" : "driver";
-  submission.status = "new";
-  submission.submittedAt = new Date().toISOString();
-
-  const submit = applyForm.querySelector(".submit");
-  const successMessage = applyForm.querySelector(".success-message");
-  submit.disabled = true;
-  submitLabel.textContent = "Submitting securely…";
-  submit.querySelector("span").textContent = "…";
-  successMessage.classList.remove("error");
-
-  try {
-    if (submission.type === "garage") {
-      await TAAAData.addBooking({
-        id: reference.replace("TAAA", "SRV"),
-        customer: submission.name,
-        phone: submission.phone,
-        vehicle: submission.service_registration,
-        service: submission.service_type,
-        date: submission.service_date,
-        status: "pending",
-        details: submission
+  applyForm
+    .querySelectorAll(".fields input, .fields select")
+    .forEach((field) => {
+      field.addEventListener("input", () => {
+        const label = field.closest("label");
+        if (label) label.classList.remove("invalid");
       });
-    } else {
-      await TAAAData.addEnquiry(submission);
+      field.addEventListener("change", () => {
+        const label = field.closest("label");
+        if (label) label.classList.remove("invalid");
+      });
+    });
+
+  applyForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    let valid = true;
+
+    applyForm
+      .querySelectorAll(".fields input, .fields select")
+      .forEach((field) => {
+        const fieldInvalid = !field.checkValidity();
+        const label = field.closest("label");
+        if (label) label.classList.toggle("invalid", fieldInvalid);
+        if (fieldInvalid) valid = false;
+      });
+
+    const consent = applyForm.querySelector(".consent input");
+    if (!consent || !consent.checked) {
+      if (consent) consent.focus();
+      valid = false;
     }
-  } catch (error) {
-    console.error("Application submission failed", error);
-    submit.disabled = false;
-    submitLabel.textContent = "Try submission again";
-    submit.querySelector("span").textContent = "↗";
-    document.getElementById("success-title").textContent = "Submission failed.";
-    const errorCode = error && error.name === "AbortError" ? "TIMEOUT" : (error && error.code) || "NETWORK";
-    document.getElementById("success-detail").textContent = `We could not securely send your request. Try again or contact us with code ${errorCode}.`;
-    successMessage.classList.add("show", "error");
-    return;
-  }
 
-  submitLabel.textContent = intentInput.value === "Garage service" ? "Booking request received" : "Application received";
-  submit.querySelector("span").textContent = "✓";
-  document.getElementById("success-title").textContent =
-    intentInput.value === "Garage service" ? "Service booking requested." :
-    intentInput.value === "Vehicle partnership" ? "Vehicle details received." :
-    "Driver application received.";
-  document.getElementById("success-detail").textContent = `Reference ${reference}. Your request was submitted securely.`;
-  successMessage.classList.add("show");
-});
+    if (!valid) return;
 
-const serviceDate = applyForm.querySelector('input[name="service_date"]');
-serviceDate.min = new Date().toISOString().split("T")[0];
+    const reference = createReference("TAAA");
+    const submission = Object.fromEntries(new FormData(applyForm).entries());
+    submission.reference = reference;
+    submission.type =
+      intentInput.value === "Garage service"
+        ? "garage"
+        : intentInput.value === "Vehicle partnership"
+          ? "owner"
+          : "driver";
+    submission.status = "new";
+    submission.submittedAt = new Date().toISOString();
+
+    const submit = applyForm.querySelector(".submit");
+    const successMessage = applyForm.querySelector(".success-message");
+    setSubmitState(submit, submitLabel, "Submitting securely…", "…", true);
+    if (successMessage) successMessage.classList.remove("error");
+
+    try {
+      if (submission.type === "garage") {
+        await TAAAData.addBooking({
+          id: reference.replace("TAAA", "SRV"),
+          customer: submission.name,
+          phone: submission.phone,
+          vehicle: submission.service_registration,
+          service: submission.service_type,
+          date: submission.service_date,
+          status: "pending",
+          details: submission,
+        });
+      } else {
+        await TAAAData.addEnquiry(submission);
+      }
+    } catch (error) {
+      console.error("Application submission failed", error);
+      setSubmitState(submit, submitLabel, "Try submission again", "↗", false);
+      const successTitle = document.getElementById("success-title");
+      const successDetail = document.getElementById("success-detail");
+      if (successTitle) successTitle.textContent = "Submission failed.";
+      const errorCode =
+        error && error.name === "AbortError"
+          ? "TIMEOUT"
+          : (error && error.code) || "NETWORK";
+      if (successDetail)
+        successDetail.textContent = `We could not securely send your request. Try again or contact us with code ${errorCode}.`;
+      if (successMessage) successMessage.classList.add("show", "error");
+      return;
+    }
+
+    setSubmitState(
+      submit,
+      submitLabel,
+      intentInput.value === "Garage service"
+        ? "Booking request received"
+        : "Application received",
+      "✓",
+      false,
+    );
+    const successTitle = document.getElementById("success-title");
+    const successDetail = document.getElementById("success-detail");
+    if (successTitle)
+      successTitle.textContent =
+        intentInput.value === "Garage service"
+          ? "Service booking requested."
+          : intentInput.value === "Vehicle partnership"
+            ? "Vehicle details received."
+            : "Driver application received.";
+    if (successDetail)
+      successDetail.textContent = `Reference ${reference}. Your request was submitted securely.`;
+    if (successMessage) successMessage.classList.add("show");
+  });
+
+  const serviceDate = applyForm.querySelector('input[name="service_date"]');
+  if (serviceDate) serviceDate.min = new Date().toISOString().split("T")[0];
+}
 
 // Very subtle pointer depth on the hero product, disabled for touch/reduced motion.
 const heroProduct = document.querySelector(".hero-product");
-if (!reducedMotion && window.matchMedia("(pointer: fine)").matches) {
+if (
+  heroProduct &&
+  !reducedMotion &&
+  window.matchMedia("(pointer: fine)").matches
+) {
   heroProduct.addEventListener("pointermove", (event) => {
     const bounds = heroProduct.getBoundingClientRect();
     const x = (event.clientX - bounds.left) / bounds.width - 0.5;
@@ -238,7 +379,8 @@ if (!reducedMotion && window.matchMedia("(pointer: fine)").matches) {
   });
 }
 
-document.getElementById("year").textContent = new Date().getFullYear();
+const yearElement = document.getElementById("year");
+if (yearElement) yearElement.textContent = new Date().getFullYear();
 
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   navigator.serviceWorker.register("/service-worker.js").catch(() => {});

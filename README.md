@@ -1,6 +1,6 @@
-# Tripple AAA
+# Tripple A Fleet Limited
 
-Premium multi-page vehicle-leasing and fleet-operations website for Kenya.
+Public-facing fleet operations and garage support website aligned to the verified Instagram profile for Tripple A Fleet Limited.
 
 ## Run locally
 
@@ -32,9 +32,10 @@ Public application and booking forms are written to RLS-protected Supabase table
 
 ## Production checklist
 
-1. Verify business phone, email, address, domain, policies, and testimonials.
-2. Add staff authentication and authorization for remote submissions.
-3. Connect email/WhatsApp/SMS notifications.
-4. Connect M-Pesa Daraja through a server-side or Edge Function integration.
-5. Replace demo statistics and catalogue images with verified data.
-6. Have Kenyan counsel approve the legal drafts.
+1. Verify the launch-ready business phone, email, address, domain, policies, and testimonials before going live.
+2. Replace the placeholder business contact details used across the site with the verified company contact channels.
+3. Add staff authentication and authorization for remote submissions.
+4. Connect email/WhatsApp/SMS notifications.
+5. Connect M-Pesa Daraja through a server-side or Edge Function integration.
+6. Replace demo statistics and catalogue images with verified operational data.
+7. Have Kenyan counsel approve the legal drafts.
